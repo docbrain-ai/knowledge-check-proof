@@ -174,7 +174,7 @@ def backoff_delay(attempt: int) -> float:
     long outage does not leave clients waiting minutes between attempts.
     """
     _validate_attempt(attempt)
-    delay = min(BASE_DELAY_SECONDS * (2 ** attempt), MAX_DELAY_SECONDS)
+    delay = BASE_DELAY_SECONDS * (2 ** attempt)
     return delay
 
 
