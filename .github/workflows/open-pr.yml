@@ -1,0 +1,20 @@
+name: open a pull request as github-actions
+# T0b item 2 helper: runs only on a push to this branch; opens one pull request whose author is github-actions[bot].
+on:
+  push:
+    branches: [bot/open-pr]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create -R "$GITHUB_REPOSITORY" --base case/p5b --head p5b-bot-change \
+            --title 'Add a workflow x (opened by github-actions)' \
+            --body 'Item 2 control: the same commit as #7 (adds only the same-named job), but the author is not the code owner.'
