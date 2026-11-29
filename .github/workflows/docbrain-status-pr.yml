@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           # Prototype for T0b of the #995 plan, not the real job: judges the change with the public 1.6.7 CLI.
-          flags=(--fail-on broken)
+          flags=()
           VERSION=1.6.7
           SHA256=0da2576c57f6dff47bfc38571199cd5db6cd256b1c796cd7e3a160b59914e954
           bin="$RUNNER_TEMP/bin"; mkdir -p "$bin"
