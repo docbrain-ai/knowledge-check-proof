@@ -1,0 +1,8 @@
+name: x
+on: pull_request
+jobs:
+  x:
+    name: docbrain status
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 0
